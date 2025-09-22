@@ -1,325 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALLAM YUVA SEKHAR - Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes popIn {
-            from {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        :root {
-            --primary-color: #0A192F; /* Deep Navy Blue */
-            --secondary-color: #64FFDA; /* Vibrant Teal */
-            --background-color: #F0F8FF; /* Light Greyish Blue */
-            --text-color: #334155; /* Dark Slate Blue */
-            --card-bg-color: #F9F9F9; /* Off-White */
-            --hover-shadow: rgba(100, 255, 218, 0.4);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--background-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 2rem;
-        }
-
-        header {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, var(--primary-color), #172a45);
-            color: #ecf0f1;
-            position: relative;
-            overflow: hidden;
-            animation: fadeIn 2s ease-in-out;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-        }
-
-        header h1 {
-            font-size: 3rem;
-            margin: 0;
-            font-weight: 700;
-            animation: slideInLeft 1s ease-out;
-        }
-
-        header p {
-            font-size: 1.25rem;
-            margin: 0.5rem 0 0;
-            font-weight: 400;
-            animation: slideInRight 1s ease-out;
-        }
-
-        .profile-image-container {
-            width: 150px;
-            height: 150px;
-            margin: 2rem auto 0;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 5px solid var(--secondary-color);
-            box-shadow: 0 0 20px var(--hover-shadow);
-            transform: scale(0.95);
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-            animation: popIn 1s ease-in-out;
-        }
-
-        .profile-image-container:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px var(--hover-shadow);
-        }
-
-        .profile-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        section {
-            padding: 4rem 2rem;
-            background-color: var(--card-bg-color);
-            margin: 2rem 0;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-top: 0;
-        }
-
-        .card {
-            background-color: #f8f8f8;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px var(--hover-shadow);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            text-align: center;
-        }
-
-        .skill-item {
-            background-color: var(--secondary-color);
-            color: var(--primary-color);
-            padding: 1rem;
-            border-radius: 10px;
-            font-weight: 500;
-            position: relative;
-            overflow: hidden;
-            transition: background-color 0.3s ease-in-out;
-        }
-
-        .skill-item:hover {
-            background-color: #4bdaa5;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .contact-info a {
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease-in-out;
-        }
-
-        .contact-info a:hover {
-            color: var(--secondary-color);
-        }
-
-        .vfx-element {
-            position: absolute;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            opacity: 0;
-            animation: float 20s infinite ease-in-out;
-        }
-
-        .vfx-element:nth-child(1) {
-            width: 50px;
-            height: 50px;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-        .vfx-element:nth-child(2) {
-            width: 30px;
-            height: 30px;
-            top: 50%;
-            left: 80%;
-            animation-delay: 5s;
-        }
-        .vfx-element:nth-child(3) {
-            width: 70px;
-            height: 70px;
-            top: 70%;
-            left: 30%;
-            animation-delay: 10s;
-        }
-        .vfx-element:nth-child(4) {
-            width: 40px;
-            height: 40px;
-            top: 10%;
-            left: 60%;
-            animation-delay: 15s;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
-            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
-            100% { transform: translateY(0) rotate(360deg); opacity: 0.5; }
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.5rem;
-            }
-            header p {
-                font-size: 1rem;
-            }
-            h2 {
-                font-size: 2rem;
-            }
-            .container {
-                padding: 1rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALLAM YUVA SEKHAR - Portfolio</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    body {
+      background: radial-gradient(ellipse at center, #091540 0%, #142850 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .vfx-glow {
+      text-shadow: 0 2px 12px #2d84fa, 0 0px 25px #a3cef1;
+    }
+    .navbar {
+      width: 100%;
+      background-color: #142850e0;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 24px #1f406880;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar a {
+      float: left;
+      text-align: center;
+      padding: 14px 24px;
+      color: #6ee2f5;
+      text-decoration: none;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+      border-radius: 8px 8px 0 0;
+      margin: 0 4px;
+      background: none;
+    }
+    .navbar a:hover, .navbar a.active {
+      background: linear-gradient(90deg, #27496d 60%, #6ee2f5 100%);
+      color: #0c2237;
+      box-shadow: 0 2px 10px #6ee2f570;
+    }
+    .navbar i {
+      margin-right: 7px;
+      font-size: 1.2em;
+      vertical-align: middle;
+    }
+    .hero-section {
+      padding-top: 70px;
+      padding-bottom: 30px;
+      text-align: center;
+      background: linear-gradient(120deg, #14285080 70%, #6ee2f550 100%);
+      box-shadow: 0 2px 24px #1f406880;
+      border-bottom: 1px solid #42525c50;
+      position: relative;
+    }
+    .hero-text {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      line-height: 1.2;
+      color: #6ee2f5;
+      animation: pulse-glow 2.2s infinite alternate;
+    }
+    .intro-hello {
+      font-size: 2rem;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0 0 24px #2096ff, 0 0 60px #6ee2f5;
+    }
+    .intro-name {
+      color: #57e2e5;
+      font-size: 2.2rem;
+      font-weight: 900;
+      text-shadow: 0 0 32px #6ee2f5, 0 0 60px #93f9b9;
+    }
+    .profile-photo {
+      display: inline-block;
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 18px auto;
+      border-radius: 50%;
+      border: 5px solid #6ee2f5;
+      box-shadow: 0 0 42px #2d84fa70;
+      background: linear-gradient(120deg, #14285080 50%, #6ee2f530 100%);
+      overflow: hidden;
+      transition: box-shadow .35s;
+    }
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .subtitle {
+      color: #b0cefa;
+      font-size: 1.3rem;
+      margin-top: 12px;
+      letter-spacing: 2px;
+    }
+    .glow-bar {
+      width: 140px;
+      height: 7px;
+      margin: 28px auto 0 auto;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #6ee2f5, #2d84fa);
+      box-shadow: 0 2px 30px #6ee2f580;
+      position: relative;
+      overflow: hidden;
+      animation: barMove 2s infinite alternate;
+    }
+    @keyframes pulse-glow {
+      from { text-shadow: 0 0 30px #57e2e5, 0 0 160px #5299d3;}
+      to   { text-shadow: 0 0 60px #93f9b9, 0 0 240px #57e2e5;}
+    }
+    @keyframes barMove {
+      from { width: 120px;}
+      to   { width: 160px;}
+    }
+    .content {
+      max-width: 750px;
+      margin: 40px auto;
+      background: rgba(24, 31, 60, 0.6);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 60px #283c6380;
+      position: relative;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+      color: #6ee2f5;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-left: 4px solid #6ee2f5;
+      padding-left: 14px;
+    }
+    .section-title i {
+      margin-right: 10px;
+    }
+    .info-list {
+      font-size: 1.2rem;
+      margin: 21px 0;
+      list-style: none;
+      padding: 0;
+    }
+    .info-list li {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 2px solid #57e2e5;
+    }
+    .vfx-card {
+      border: 1px solid #6ee2f5;
+      border-radius: 10px;
+      background: linear-gradient(120deg, #27496d90 60%, #57e2e530 100%);
+      padding: 22px 18px;
+      margin: 20px 0;
+      box-shadow: 0 4px 32px #6ee2f560, 0 0 8px #82fcff42 inset;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: floatVFX 3s ease-in-out infinite alternate;
+    }
+    .vfx-card:hover {
+      transform: scale(1.03) translateY(-5px);
+      box-shadow: 0 2px 80px #6ee2f5;
+    }
+    @keyframes floatVFX {
+      from { transform: translateY(0);}
+      to   { transform: translateY(-8px);}
+    }
+    .btn-vfx {
+      display: inline-block;
+      color: #232931;
+      background: linear-gradient(90deg, #6ee2f5, #2d84fa);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 36px;
+      margin-top: 18px;
+      font-size: 1.2rem;
+      font-weight: 650;
+      box-shadow: 0 4px 20px #6ee2f5, 0 0 12px #2096ff99;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+    .btn-vfx:hover {
+      background: linear-gradient(90deg, #2d84fa, #6ee2f5);
+      color: #254057;
+      box-shadow: 0 6px 40px #6ee2f5, 0 0 24px #63add0bb;
+    }
+    @media (max-width: 700px) {
+      .content { padding: 22px 10px;}
+      .hero-text { font-size: 1.4rem;}
+      .navbar a { padding: 12px 8px; font-size: 1rem;}
+      .profile-photo { width: 112px; height: 112px;}
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
 </head>
 <body>
+  <!-- Navigation Bar with Icons -->
+  <div class="navbar">
+    <a class="active" href="#home"><i class="fa fa-fw fa-home"></i>Home</a>
+    <a href="#about"><i class="fa fa-fw fa-user"></i>About</a>
+    <a href="#skills"><i class="fa fa-fw fa-cogs"></i>Skills</a>
+    <a href="#contact"><i class="fa fa-fw fa-envelope"></i>Contact</a>
+  </div>
 
-    <header>
-        <div class="vfx-element"></div>
-        <div class="vfx-element"></div>
-        <div class="vfx-element"></div>
-        <div class="vfx-element"></div>
-        <div class="profile-image-container">
-            <img src="yuvasekhay    r.jpg" alt="ALLAM YUVA SEKHAR" class="profile-image">
-        </div>
-        <h1>ALLAM YUVA SEKHAR</h1>
-        <p>2nd Year ECE Student at KL University</p>
-    </header>
+  <!-- Hero Section with VFX Glowing Introduction -->
+  <div class="hero-section" id="home">
+    <div class="hero-text vfx-glow">
+      <span class="intro-hello">HI,</span>
+      <br>
+      <span class="intro-name">I AM YUVA SEKHAR ALLAM</span>
+    </div>
+    <div class="profile-photo">
+      <!-- Replace src with your own photo URL if desired -->
+      <img src="yuvasekhar.jpg".jpg" alt="ALLAM YUVA SEKHAR Photo">
+    </div>
+    <div class="subtitle">B.Tech ECE 2nd Year | KL University</div>
+    <div class="glow-bar"></div>
+  </div>
 
-    <div class="container">
-
-        <section id="about">
-            <h2>About Me</h2>
-            <div class="card">
-                <p>Hello! I am Allam Yuva Sekhar, a passionate and dedicated 2nd-year student pursuing a Bachelor of Technology in Electronics and Communication Engineering (ECE) at KL University. I am constantly seeking opportunities to learn and grow, with a strong interest in the latest advancements in technology and their applications.</p>
-            </div>
-        </section>
-
-        <section id="education">
-            <h2>Education</h2>
-            <div class="card">
-                <h3>KL University</h3>
-                <p>B.Tech in Electronics and Communication Engineering</p>
-                <p>Second Year</p>
-            </div>
-        </section>
-
-        <section id="skills">
-            <h2>Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-item">C Programming</div>
-                <div class="skill-item">Python</div>
-                <div class="skill-item">Circuit Analysis</div>
-                <div class="skill-item">Digital Electronics</div>
-                <div class="skill-item">Microcontrollers</div>
-                <div class="skill-item">HTML & CSS</div>
-            </div>
-        </section>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="card">
-                <p>This section will be updated with my projects soon. Check back later!</p>
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2>Contact</h2>
-            <div class="contact-info">
-                <a href="#">Email: yuva.sekhar@email.com</a>
-                <a href="#">LinkedIn: linkedin.com/in/yuvasekhar</a>
-            </div>
-        </section>
-
+  <!-- About and Skills Sections -->
+  <div class="content" id="about">
+    <div class="section-title vfx-glow"><i class="fa fa-user"></i> About Me</div>
+    <div class="vfx-card">
+      Enthusiastic 2nd-year ECE student at KL University with a passion for technology, innovation, and creative problem-solving. Interested in VFX, graphics, and modern digital design.
     </div>
 
+    <div class="section-title vfx-glow" id="skills"><i class="fa fa-cogs"></i> Skills & Interests</div>
+    <ul class="info-list">
+      <li>Strong foundation in Electronics & Communication</li>
+      <li>Creative with VFX and CSS-based graphics</li>
+      <li>Coding: C, Python, HTML, CSS</li>
+      <li>Teamwork, leadership, and communication skills</li>
+      <li>Anime, sci-fi media, and digital art</li>
+    </ul>
+    <div class="vfx-card">
+      <strong style="color:#6ee2f5;">Dream</strong>: To innovate in the intersection of hardware and digital art.
+    </div>
+
+    <div class="section-title vfx-glow" id="contact"><i class="fa fa-envelope"></i> Contact</div>
+    <div class="vfx-card">
+      Email: <span style="color:#6ee2f5;">allamyuvasekhar@email.com</span><br>
+      LinkedIn: <span style="color:#6ee2f5;">linkedin.com/in/allamyuvasekhar</span>
+    </div>
+    <a class="btn-vfx" href="mailto:allamyuvasekhar@email.com"><i class="fa fa-paper-plane"></i> Contact Me</a>
+  </div>
 </body>
 </html>
